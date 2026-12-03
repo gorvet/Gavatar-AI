@@ -10,6 +10,7 @@ GEMINI_ENV_FILE=
 # ChatGPT en Windows. Autoriza tu cuenta con npm run chatgpt -- login.
 # Elige un modelo de la lista de npm run chatgpt -- models.
 CHATGPT_MODEL=
+CHATGPT_REASONING_EFFORT=low
 
 # Claude. Usa tu clave de Anthropic y un modelo disponible en tu cuenta.
 ANTHROPIC_API_KEY=

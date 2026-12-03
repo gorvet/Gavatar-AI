@@ -22,12 +22,15 @@ export async function configureProvider() {
 
   if (provider === 'chatgpt') {
     const model = settings.CHATGPT_MODEL?.trim();
+    const effort = settings.CHATGPT_REASONING_EFFORT?.trim();
     const auth = process.platform === 'win32' && process.env.LOCALAPPDATA ? await createAriaChatGPTAuth() : null;
     return {
-      provider, model, label: 'ChatGPT', secrets: [], modelSettings: {},
+      provider, model, label: 'ChatGPT', secrets: [],
+      modelSettings: effort === 'low' ? { reasoning: { effort } } : {},
       adapter: auth && createChatGPTProvider({ auth }),
       async configurationError() {
         if (!auth) return 'La sesión de ChatGPT requiere Windows con almacenamiento local.';
+        if (effort && effort !== 'low') return 'CHATGPT_REASONING_EFFORT debe ser low o quedar vacío.';
         if (!model) return 'Indica CHATGPT_MODEL. Consulta el catálogo con npm run chatgpt -- models.';
         try {
           const status = await auth.status();
