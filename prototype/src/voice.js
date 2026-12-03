@@ -8,7 +8,7 @@ const GREETING = 'Hola, soy ARIA, tu Agente de Razonamiento e Inteligencia Adapt
 export function createVoiceControls() {
   let context, analyser, stream, input, playback, recorder, timeout, controller, silenceCheck;
   let greeted = false, lastSpoken = '', acknowledgementResolve, speechResolve, lastAnswer;
-  let samples, bins, mode = 'idle', busy = false, kokoro = false, gemini = false, generation = 0, conversing = false;
+  let samples, bins, mode = 'idle', busy = false, kokoro = false, agentReady = false, generation = 0, conversing = false;
   const history = [];
   let ttsEngine='piper';
   const ENGINE_NAMES={'piper-mx':'Piper · México (Claude)',piper:'Piper · Daniela (Argentina)',kokoro:'Kokoro · Dora (fonética latina)'};
@@ -43,9 +43,9 @@ export function createVoiceControls() {
     $('mic').disabled = busy || mode === 'recording';
     $('conversation').textContent = conversing ? 'Terminar conversación' : 'Conversar con mi voz';
     $('conversation').setAttribute('aria-pressed', String(conversing));
-    $('conversation').disabled = !gemini;
+    $('conversation').disabled = !agentReady;
     $('say').disabled = !kokoro || busy || mode === 'recording';
-    $('send').disabled = !gemini || busy || mode === 'recording';
+    $('send').disabled = !agentReady || busy || mode === 'recording';
     $('stop').hidden = mode === 'idle' && !busy;
   }
   async function ensureContext() {
@@ -236,7 +236,7 @@ export function createVoiceControls() {
         onError:error=>{if(token===generation){stop();status(errorMessage(error));}}
       });
       if(token!==generation){await stopLocalSpeech();return;}
-      mode='recording';busy=false;status('Te escucho · Moonshine local, sin enviar audio a Gemini.');ui();
+      mode='recording';busy=false;status('Te escucho · Moonshine transcribe el audio en este equipo.');ui();
     } catch (error) { if (token !== generation) return; conversing = false; disconnectInput(); mode = 'idle'; busy = false; status(errorMessage(error)); ui(); }
   }
   $('conversation').addEventListener('click', () => {
@@ -250,12 +250,13 @@ export function createVoiceControls() {
   $('text-form').addEventListener('submit', (event) => { event.preventDefault(); const text = $('message').value.trim(); if (!text) return status('Escribe una pregunta.'); run({ text }); });
   window.addEventListener('pagehide', stop);
   fetch('/api/health').then((response) => { if (!response.ok) throw new Error(); return response.json(); }).then((data) => {
-    kokoro = data.kokoro||data.piper; gemini = data.gemini;
+    kokoro = data.kokoro||data.piper; agentReady = data.ready ?? data.gemini;
+    if (data.providerLabel) $('conversation').textContent = 'Conversar con ' + data.providerLabel;
     ttsEngine=data.ttsEngine||(data.piper?'piper':'kokoro');$('voice-engine').value=ttsEngine;
     // The local service reports which Piper voices it loaded; an option for a missing model stays disabled.
     const available=new Set([...(data.voices||[]),ttsEngine,'kokoro']);
     for(const option of $('voice-engine').options)option.disabled=!available.has(option.value)&&!(option.value==='piper'&&data.piper);
-    status(gemini && data.core ? 'A.R.I.A lista · búsqueda web disponible.' : 'Falta configurar el servicio de A.R.I.A.'); ui();
+    status(agentReady && data.core ? 'A.R.I.A lista · búsqueda web disponible.' : data.configurationError || 'Falta configurar el servicio de A.R.I.A.'); ui();
   }).catch(() => { status('Servicio local desconectado. Puedes probar el micrófono.'); ui(); });
   $('voice-engine').addEventListener('change',event=>{stop();ttsEngine=event.target.value;voiceBase.frames=0;acknowledgementCache.clear();status(`Voz seleccionada: ${engineName()}`);});
   window.ariaLocalSpeech={load:loadLocalSpeech,transcribe:transcribeLocalBuffer};

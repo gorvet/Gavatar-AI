@@ -1,0 +1,18 @@
+# Copia este archivo a .env en prototype y elige gemini, chatgpt o claude.
+ARIA_PROVIDER=gemini
+
+# Gemini
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.5-flash-lite
+# Opcional. Déjalo vacío para usar únicamente la configuración de esta app.
+GEMINI_ENV_FILE=
+
+# ChatGPT en Windows. Autoriza tu cuenta con npm run chatgpt -- login.
+# Elige un modelo de la lista de npm run chatgpt -- models.
+CHATGPT_MODEL=
+
+# Claude. Usa tu clave de Anthropic y un modelo disponible en tu cuenta.
+ANTHROPIC_API_KEY=
+CLAUDE_MODEL=
+# Completa este campo si tu clave requiere seleccionar un espacio de trabajo.
+ANTHROPIC_WORKSPACE_ID=

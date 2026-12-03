@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node agent/start.js",
     "agent": "node agent/server.js",
+    "chatgpt": "node agent/chatgpt.js",
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1"

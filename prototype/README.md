@@ -4,13 +4,19 @@
 
 El proyecto consume `gorvet-agent-core` 0.2.0 como dependencia desde el tarball local generado por el proyecto del core. No modifica sus fuentes. Ejecuta `npm start` para iniciar el agente, Kokoro y Vite, o reutilizar los servicios locales que ya estén activos. La interfaz está en `http://127.0.0.1:5173`.
 
-`agent/server.js` crea el contexto independiente `aria`. Gemini recibe texto a través del adaptador público del core; el audio se transcribe antes de ejecutar la tarea. La clave se carga únicamente en el servidor desde `GEMINI_ENV_FILE` (por defecto el `.env` de gastos-diarios, reutilización autorizada por el usuario). No se heredan sesiones OAuth de ChatGPT. `GEMINI_API_KEY` y `GEMINI_MODEL` permiten configurar credenciales propias sin cambiar código. El modelo inicial es `gemini-3.5-flash-lite`; no se activa facturación.
+Copia `.envsample` a `.env` en esta carpeta, elige `ARIA_PROVIDER` y reinicia el agente después de cambiar el archivo. Las variables de entorno del proceso tienen prioridad.
+
+- **Gemini** (`gemini`). Completa `GEMINI_API_KEY` y, si corresponde, `GEMINI_MODEL`. Puedes indicar otro archivo de credenciales con `GEMINI_ENV_FILE`.
+- **ChatGPT** (`chatgpt`, Windows). Ejecuta `npm run chatgpt -- login` y autoriza el uso de tu plan en el navegador. Ejecuta `npm run chatgpt -- models` y copia un modelo autorizado a `CHATGPT_MODEL`. Consulta o retira la sesión con `npm run chatgpt -- status` o `npm run chatgpt -- logout`. Gavatar AI tiene una sesión OAuth propia, cifrada por Windows y guardada fuera del repositorio.
+- **Claude** (`claude`). Completa `ANTHROPIC_API_KEY` y `CLAUDE_MODEL`. Si la clave de tu organización requiere un espacio de trabajo, indica su ID en `ANTHROPIC_WORKSPACE_ID`.
+
+Moonshine transcribe el audio localmente. El agente envía el texto al proveedor seleccionado.
 
 La herramienta de búsqueda se ofrece al core mediante el servidor MCP stdio local `agent/web-mcp.js`, con una lista explícita de herramientas permitidas. Usa resultados públicos de DuckDuckGo y, si no devuelve resultados utilizables, Bing RSS. Las fuentes que aparecen en pantalla proceden de la herramienta, no de enlaces inventados por el modelo. Se consultan extractos del buscador, no el contenido completo de las páginas.
 
 Los eventos de tarea llegan al navegador como NDJSON. Las fuentes aparecen en cuanto están disponibles; el resumen se presenta y se reproduce con Kokoro. Una frase breve de espera se sintetiza en paralelo. Si la búsqueda se completó pero falla la síntesis del modelo, se conservan las fuentes y se informa de la respuesta parcial. La cancelación cierra la reproducción y transmite la señal a la tarea y al transporte.
 
-El transporte usa `pwsh.exe` para respetar la configuración de red de este equipo. `ARIA_POWERSHELL` permite indicar otra ruta de PowerShell 7. La clave viaja al proceso por stdin; no aparece en argumentos ni archivos temporales. La adaptación elimina metadatos `$schema` al enviar declaraciones a Gemini sin modificar el core.
+Gemini, Claude y la búsqueda web usan PowerShell 7 para respetar la configuración de red de este equipo. ChatGPT usa el transporte del core. `ARIA_POWERSHELL` permite indicar otra ruta de PowerShell 7. La clave viaja al proceso por stdin; no aparece en argumentos ni archivos temporales. La adaptación elimina metadatos `$schema` al enviar declaraciones a Gemini sin modificar el core.
 
 Servicios: Vite 5173, agente 8766, Kokoro 8765, todos en localhost. `ARIA_PYTHON` y `KOKORO_SOURCE` permiten localizar el entorno Python y los modelos. Se mantienen los requisitos Python del servicio Kokoro existente.
 
