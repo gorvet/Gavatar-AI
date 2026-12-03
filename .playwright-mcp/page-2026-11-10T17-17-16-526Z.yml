@@ -1,0 +1,39 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [aria-hidden] [ref=e4]: ◌
+      - heading "Rostro de partículas" [level=1] [ref=e5]
+      - generic [ref=e6]: Prueba visual 01
+    - button "Ver referencia" [ref=e7] [cursor=pointer]
+  - main [ref=e8]:
+    - region "Vista del avatar" [ref=e9]:
+      - img "Rostro tridimensional aproximado de la referencia, formado por partículas cian flotantes" [ref=e10]
+      - generic:
+        - status: 40.270 partículas en suspensión
+        - generic: Arrastra para girar · Rueda para acercar
+    - complementary "Ajustes del avatar" [ref=e12]:
+      - generic [ref=e13]:
+        - paragraph [ref=e14]: Movimiento y forma
+        - heading "Una presencia en suspensión" [level=2] [ref=e15]: Una presenciaen suspensión
+        - paragraph [ref=e16]: La forma permanece.Cada punto respira a su ritmo.
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - text: Flotación
+          - status [ref=e19]: 35 %
+        - slider "Flotación" [ref=e20] [cursor=pointer]: "35"
+        - generic [ref=e21]:
+          - text: Dispersión
+          - status [ref=e22]: 0 %
+        - slider "Dispersión" [ref=e23] [cursor=pointer]: "0"
+        - generic [ref=e24]:
+          - text: Profundidad
+          - status [ref=e25]: 70 %
+        - slider "Profundidad" [ref=e26] [cursor=pointer]: "70"
+      - generic [ref=e27]:
+        - checkbox "Giro suave" [checked] [ref=e28]
+        - text: Giro suave
+      - generic [ref=e29]:
+        - button "Pausar" [ref=e30] [cursor=pointer]
+        - button "Restablecer" [ref=e31] [cursor=pointer]
+      - button "Guardar imagen ↓" [ref=e32] [cursor=pointer]
+      - paragraph [ref=e33]: Volumen aproximado desde una imagen.Esta prueba todavía no utiliza audio.

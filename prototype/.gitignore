@@ -1,0 +1,8 @@
+node_modules/
+dist/
+__pycache__/
+.aria-data/
+.voice-runtime/
+models/
+public/models/
+public/vendor/

@@ -1,0 +1,20 @@
+{
+  "name": "avatar-particulas",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node agent/start.js",
+    "agent": "node agent/server.js",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "gorvet-agent-core": "file:D:/work/Gorvet Agent Core/dist/gorvet-agent-core-0.2.0.tgz",
+    "three": "^0.182.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.1"
+  }
+}

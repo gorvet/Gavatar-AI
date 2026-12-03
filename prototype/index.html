@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#050b10" />
+  <title>A.R.I.A · Agente de Razonamiento e Inteligencia Adaptativa</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2379e9eb' stroke-dasharray='2 3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/results.css" />
+</head>
+<body>
+  <header><div class="identity"><span class="symbol" aria-hidden="true">◌</span><h1>A.R.I.A</h1><span class="version">Agente de Razonamiento e Inteligencia Adaptativa.</span></div><button id="reference-toggle" aria-pressed="false">Ver referencia</button></header>
+  <main>
+    <section class="stage" aria-label="Vista del avatar">
+      <div id="viewport" role="img" aria-label="Rostro tridimensional de la referencia, formado por partículas luminosas flotantes"></div>
+      <div id="loading" role="status">Formando el rostro…</div>
+      <figure id="reference" hidden><img src="/reference-views.png" alt="Vistas frontal y de perfil utilizadas para ajustar el avatar" /><figcaption>Frente y perfil</figcaption></figure>
+      <section id="workspace" hidden aria-labelledby="result-title" tabindex="-1"><div class="result-heading"><h2 id="result-title">Resultado</h2><button id="close-result" aria-label="Cerrar resultado">Cerrar</button></div><div id="result-body"></div><section id="sources-section" hidden aria-labelledby="sources-title"><h3 id="sources-title">Fuentes consultadas en el buscador</h3><ol id="result-sources"></ol><p class="source-note">Títulos y extractos del buscador. No se han leído las páginas completas.</p></section></section>
+      <div class="stage-footer"><span id="state" role="status">Preparando partículas</span><span>Arrastra para girar · Rueda para acercar</span></div>
+    </section>
+    <aside aria-label="Ajustes del avatar">
+      <div class="intro"><h2>Conversa con A.R.I.A</h2></div>
+      <section class="voice" aria-label="Pruebas de voz">
+        <button id="mic">Animar con mi voz</button>
+        <meter id="level" min="0" max="1" value="0" aria-label="Intensidad del audio"></meter>
+        <button id="conversation" disabled>Conversar con Gemini</button>
+        <p id="voice-status" role="status">Comprobando servicios…</p>
+        <p id="heard-text" aria-live="polite"></p>
+        <form id="text-form"><label for="message">También puedes escribir</label><textarea id="message" rows="2" maxlength="1000" placeholder="ARIA, búscame información sobre…"></textarea><div class="actions"><button id="say" type="button" disabled>Probar voz</button><button id="send" type="submit" disabled>Preguntar</button></div></form>
+        <button id="stop" hidden>Detener</button>
+        <div id="dialogue" hidden><p><strong>Tú</strong> <span id="transcript"></span></p><p><strong>Asistente</strong> <span id="reply"></span></p></div>
+        <p class="privacy">Tu audio se transcribe localmente con Moonshine. Solo el texto se envía al agente. La voz también se genera en este equipo.</p>
+      </section>
+      <details class="adjustments"><summary>Ajustar partículas</summary>
+      <label class="expression-label" for="voice-engine">Voz local</label><select id="voice-engine"><option value="piper-mx">Piper · México (Claude)</option><option value="piper">Piper · Daniela (Argentina)</option><option value="kokoro">Kokoro · Dora (fonética latina)</option></select>
+      <label class="expression-label" for="tint">Color</label><select id="tint"><option value="blue">Azul</option><option value="green">Verde</option><option value="cyan">Cian</option></select>
+      <label class="expression-label" for="expression">Expresión</label><select id="expression"><option value="auto">Natural</option><option value="neutral">Neutra</option><option value="smile">Sonrisa</option><option value="curious">Curiosidad</option><option value="surprised">Sorpresa</option></select>
+      <div class="sliders">
+        <label for="float">Flotación <output id="float-value">60 %</output></label><input id="float" type="range" min="0" max="100" value="60" />
+        <label for="scatter">Dispersión <output id="scatter-value">0 %</output></label><input id="scatter" type="range" min="0" max="100" value="0" />
+        <label for="depth">Profundidad <output id="depth-value">100 %</output></label><input id="depth" type="range" min="0" max="140" value="100" />
+      </div>
+      <label class="check"><input type="checkbox" id="rotate" checked /> Giro suave</label>
+      <div class="actions"><button id="pause" aria-pressed="false">Pausar</button><button id="reset">Restablecer</button></div>
+      <button id="capture" class="capture">Guardar imagen ↓</button>
+      </details>
+      <p class="scope">Volumen reconstruido desde las vistas de frente y perfil.<br />La boca sigue la voz: abertura y vocales abiertas, anchas o redondas.</p>
+    </aside>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

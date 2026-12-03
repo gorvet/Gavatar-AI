@@ -1,0 +1,37 @@
+- generic [active] [ref=f11e1]:
+  - banner [ref=f11e2]:
+    - generic [ref=f11e3]:
+      - generic [aria-hidden] [ref=f11e4]: ◌
+      - heading "A.R.I.A" [level=1] [ref=f11e5]
+      - generic [ref=f11e6]: Agente de Razonamiento e Inteligencia Adaptativa.
+    - button "Ver referencia" [ref=f11e7] [cursor=pointer]
+  - main [ref=f11e8]:
+    - region "Vista del avatar" [ref=f11e9]:
+      - img "Rostro tridimensional de la referencia, formado por partículas cian flotantes" [ref=f11e10]
+      - status [ref=f11e12]: Formando el rostro…
+      - generic:
+        - status: Preparando partículas
+        - generic: Arrastra para girar · Rueda para acercar
+    - complementary "Ajustes del avatar" [ref=f11e13]:
+      - heading "Conversa con A.R.I.A" [level=2] [ref=f11e15]
+      - region "Pruebas de voz" [ref=f11e16]:
+        - button "Animar con mi voz" [ref=f11e17] [cursor=pointer]
+        - meter "Intensidad del audio" [ref=f11e18]
+        - button "Conversar con mi voz" [ref=f11e19] [cursor=pointer]
+        - status [ref=f11e20]: A.R.I.A lista · búsqueda web disponible.
+        - generic [ref=f11e21]:
+          - generic [ref=f11e22]: También puedes escribir
+          - textbox "También puedes escribir" [ref=f11e23]:
+            - /placeholder: ARIA, búscame información sobre…
+          - generic [ref=f11e24]:
+            - button "Probar voz" [ref=f11e25] [cursor=pointer]
+            - button "Preguntar" [ref=f11e26] [cursor=pointer]
+        - paragraph [ref=f11e27]: El modo «Animar» analiza tu voz aquí. Al conversar, el audio se envía a Gemini. Kokoro genera la respuesta hablada localmente.
+      - group [ref=f11e28]:
+        - generic "Ajustar partículas" [ref=f11e29] [cursor=pointer]
+        - option "Natural" [selected]
+        - option "Neutra"
+        - option "Sonrisa"
+        - option "Curiosidad"
+        - option "Sorpresa"
+      - paragraph [ref=f11e30]: "Volumen reconstruido desde las vistas de frente y perfil.La boca sigue la voz: abertura y vocales abiertas, anchas o redondas."

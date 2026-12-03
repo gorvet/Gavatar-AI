@@ -1,0 +1,5 @@
+[    2683ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'ambient-light-sensor'. @ :1
+[    2683ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'battery'. @ :1
+[    2683ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'document-domain'. @ :1
+[    2683ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'execution-while-not-rendered'. @ :1
+[    2683ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'execution-while-out-of-viewport'. @ :1

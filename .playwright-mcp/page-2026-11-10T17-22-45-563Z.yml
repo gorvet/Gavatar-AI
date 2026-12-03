@@ -1,0 +1,32 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [aria-hidden] [ref=e4]: ◌
+      - heading "Rostro de partículas" [level=1] [ref=e5]
+      - generic [ref=e6]: Prueba visual 01
+    - button "Ver referencia" [ref=e7] [cursor=pointer]
+  - main [ref=e8]:
+    - region "Vista del avatar" [ref=e9]:
+      - img "Rostro tridimensional aproximado de la referencia, formado por partículas cian flotantes" [ref=e10]
+      - generic:
+        - status: 48.220 partículas en suspensión
+        - generic: Arrastra para girar · Rueda para acercar
+    - complementary "Ajustes del avatar" [ref=e12]:
+      - generic [ref=e13]:
+        - paragraph [ref=e14]: Voz y movimiento
+        - heading "Una presencia en suspensión" [level=2] [ref=e15]: Una presenciaen suspensión
+      - region "Pruebas de voz" [ref=e16]:
+        - button "Animar con mi voz" [ref=e17] [cursor=pointer]
+        - meter "Intensidad del audio" [ref=e18]
+        - button "Conversar con Gemini" [disabled] [ref=e19]
+        - status [ref=e20]: Servicio local desconectado. Puedes probar el micrófono.
+        - generic [ref=e21]:
+          - generic [ref=e22]: También puedes escribir
+          - textbox "También puedes escribir" [ref=e23]: Hola, preséntate brevemente.
+          - generic [ref=e24]:
+            - button "Probar voz" [disabled] [ref=e25]
+            - button "Preguntar" [disabled] [ref=e26]
+        - paragraph [ref=e27]: El modo «Animar» analiza tu voz aquí. Al conversar, el audio se envía a Gemini. Kokoro genera la respuesta hablada localmente.
+      - group [ref=e28]:
+        - generic "Ajustar partículas" [ref=e29] [cursor=pointer]
+      - paragraph [ref=e30]: Relieve aproximado desde una imagen.Boca animada por intensidad, sin fonemas.

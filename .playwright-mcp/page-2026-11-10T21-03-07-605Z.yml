@@ -1,0 +1,37 @@
+- generic [active] [ref=f6e1]:
+  - banner [ref=f6e2]:
+    - generic [ref=f6e3]:
+      - generic [aria-hidden] [ref=f6e4]: ◌
+      - heading "A.R.I.A" [level=1] [ref=f6e5]
+      - generic [ref=f6e6]: Agente de Razonamiento e Inteligencia Adaptativa.
+    - button "Ver referencia" [ref=f6e7] [cursor=pointer]
+  - main [ref=f6e8]:
+    - region "Vista del avatar" [ref=f6e9]:
+      - img "Rostro tridimensional de la referencia, formado por partículas cian flotantes" [ref=f6e10]
+      - status [ref=f6e12]: Formando el rostro…
+      - generic:
+        - status: Preparando partículas
+        - generic: Arrastra para girar · Rueda para acercar
+    - complementary "Ajustes del avatar" [ref=f6e13]:
+      - heading "Conversa con A.R.I.A" [level=2] [ref=f6e15]
+      - region "Pruebas de voz" [ref=f6e16]:
+        - button "Animar con mi voz" [ref=f6e17] [cursor=pointer]
+        - meter "Intensidad del audio" [ref=f6e18]
+        - button "Conversar con Gemini" [disabled] [ref=f6e19]
+        - status [ref=f6e20]: Comprobando servicios…
+        - generic [ref=f6e21]:
+          - generic [ref=f6e22]: También puedes escribir
+          - textbox "También puedes escribir" [ref=f6e23]:
+            - /placeholder: ARIA, búscame información sobre…
+          - generic [ref=f6e24]:
+            - button "Probar voz" [disabled] [ref=f6e25]
+            - button "Preguntar" [disabled] [ref=f6e26]
+        - paragraph [ref=f6e27]: El modo «Animar» analiza tu voz aquí. Al conversar, el audio se envía a Gemini. Kokoro genera la respuesta hablada localmente.
+      - group [ref=f6e28]:
+        - generic "Ajustar partículas" [ref=f6e29] [cursor=pointer]
+        - option "Natural" [selected]
+        - option "Neutra"
+        - option "Sonrisa"
+        - option "Curiosidad"
+        - option "Sorpresa"
+      - paragraph [ref=f6e30]: "Volumen reconstruido desde las vistas de frente y perfil.La boca sigue la voz: abertura y vocales abiertas, anchas o redondas."
